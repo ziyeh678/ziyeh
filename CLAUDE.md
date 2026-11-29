@@ -22,6 +22,13 @@ python3 -I .claude/skills/open-social-link/scripts/tikhub.py "<用户发来的�
 
 用户如果说了别的要求（总结、写文案、只看不下载等），按他说的做，但同样**不要反问**，按最合理的理解直接做。
 
+## X / Twitter 链接（x.com、twitter.com）
+
+用户发 X 帖子（常见要求：翻译、总结）：
+1. 先走免费的 fxtwitter（已放行）：`curl -s https://api.fxtwitter.com/<用户名>/status/<id>`，正文在 `tweet.text`，长文在 `tweet.article`（含标题和正文块）。
+2. 失败再用 TikHub（付费）：`curl -s -H "Authorization: Bearer proxy-injected" "https://api.tikhub.io/api/v1/twitter/web/fetch_tweet_detail?tweet_id=<id>"`，长文全文在 `data.article.full_text`。
+3. 译文较长时写成 .md 文件用 SendUserFile 发，聊天里只回一两句。
+
 ## 音乐剪辑（婚礼/活动歌单）
 
 用户发来**歌名**（"如果我们不曾相遇 五月天 从 1:02 开始"）、一份歌单（文字/截图/Word）、音频/视频文件，或说"剪一下这首歌""要伴奏"：直接用技能 `music-clip`——自动去网易云（优先）/QQ 音乐下原唱 → 按时间剪辑 → 用户要求时去人声 → 把 mp3 **逐首单独**发给用户（手机打不开 zip，不要发 zip）。没登录就直接把二维码发给用户扫，不要先问。全部步骤和规则在 `.claude/skills/music-clip/SKILL.md`，照做不问。
